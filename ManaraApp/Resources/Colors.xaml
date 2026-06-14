@@ -1,0 +1,62 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!-- Page & Surface -->
+    <Color x:Key="PageBgColor">#F5F4F0</Color>
+    <Color x:Key="SurfaceColor">#FFFFFF</Color>
+
+    <!-- Primary (Blue) -->
+    <Color x:Key="PrimaryColor">#185FA5</Color>
+    <Color x:Key="PrimaryLightColor">#E6F1FB</Color>
+    <Color x:Key="PrimaryDarkColor">#124D88</Color>
+
+    <!-- Success (Teal) -->
+    <Color x:Key="SuccessColor">#0F6E56</Color>
+    <Color x:Key="SuccessLightColor">#E1F5EE</Color>
+
+    <!-- Warning (Amber) -->
+    <Color x:Key="WarningColor">#C07A0E</Color>
+    <Color x:Key="WarningLightColor">#FDF3E3</Color>
+
+    <!-- Danger (Coral) -->
+    <Color x:Key="DangerColor">#C04030</Color>
+    <Color x:Key="DangerLightColor">#FAECE7</Color>
+
+    <!-- Purple (Grades) -->
+    <Color x:Key="PurpleColor">#534AB7</Color>
+    <Color x:Key="PurpleLightColor">#EEEDFE</Color>
+
+    <!-- Text -->
+    <Color x:Key="TextPrimaryColor">#1E1E1C</Color>
+    <Color x:Key="TextSecondaryColor">#6A6A62</Color>
+    <Color x:Key="TextTertiaryColor">#A8A8A0</Color>
+
+    <!-- Borders -->
+    <Color x:Key="BorderDefaultColor">#E5E4DE</Color>
+    <Color x:Key="BorderFocusColor">#185FA5</Color>
+
+    <!-- Table -->
+    <Color x:Key="TableHeaderBgColor">#F9F8F5</Color>
+
+    <!-- SolidColorBrushes -->
+    <SolidColorBrush x:Key="PageBgBrush" Color="{StaticResource PageBgColor}"/>
+    <SolidColorBrush x:Key="SurfaceBrush" Color="{StaticResource SurfaceColor}"/>
+    <SolidColorBrush x:Key="PrimaryBrush" Color="{StaticResource PrimaryColor}"/>
+    <SolidColorBrush x:Key="PrimaryLightBrush" Color="{StaticResource PrimaryLightColor}"/>
+    <SolidColorBrush x:Key="PrimaryDarkBrush" Color="{StaticResource PrimaryDarkColor}"/>
+    <SolidColorBrush x:Key="SuccessBrush" Color="{StaticResource SuccessColor}"/>
+    <SolidColorBrush x:Key="SuccessLightBrush" Color="{StaticResource SuccessLightColor}"/>
+    <SolidColorBrush x:Key="WarningBrush" Color="{StaticResource WarningColor}"/>
+    <SolidColorBrush x:Key="WarningLightBrush" Color="{StaticResource WarningLightColor}"/>
+    <SolidColorBrush x:Key="DangerBrush" Color="{StaticResource DangerColor}"/>
+    <SolidColorBrush x:Key="DangerLightBrush" Color="{StaticResource DangerLightColor}"/>
+    <SolidColorBrush x:Key="PurpleBrush" Color="{StaticResource PurpleColor}"/>
+    <SolidColorBrush x:Key="PurpleLightBrush" Color="{StaticResource PurpleLightColor}"/>
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="{StaticResource TextPrimaryColor}"/>
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="{StaticResource TextSecondaryColor}"/>
+    <SolidColorBrush x:Key="TextTertiaryBrush" Color="{StaticResource TextTertiaryColor}"/>
+    <SolidColorBrush x:Key="BorderDefaultBrush" Color="{StaticResource BorderDefaultColor}"/>
+    <SolidColorBrush x:Key="BorderFocusBrush" Color="{StaticResource BorderFocusColor}"/>
+    <SolidColorBrush x:Key="TableHeaderBgBrush" Color="{StaticResource TableHeaderBgColor}"/>
+
+</ResourceDictionary>

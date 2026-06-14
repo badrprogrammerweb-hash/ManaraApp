@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ManaraApp/ManaraApp.csproj" />
+  <Project Path="Manara.Domain/Manara.Domain.csproj" />
+  <Project Path="Manara.Data/Manara.Data.csproj" />
+  <Project Path="Manara.Services/Manara.Services.csproj" />
+</Solution>

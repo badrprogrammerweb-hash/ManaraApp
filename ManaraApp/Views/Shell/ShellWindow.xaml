@@ -1,0 +1,344 @@
+<Window x:Class="ManaraApp.Views.Shell.ShellWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:nav="clr-namespace:ManaraApp.Navigation"
+        xmlns:vw_dash="clr-namespace:ManaraApp.Views.Dashboard"
+        xmlns:vw_stu="clr-namespace:ManaraApp.Views.Students"
+        xmlns:vw_att="clr-namespace:ManaraApp.Views.Attendance"
+        xmlns:vw_gr="clr-namespace:ManaraApp.Views.Grades"
+        xmlns:vw_tch="clr-namespace:ManaraApp.Views.Teachers"
+        xmlns:vw_sch="clr-namespace:ManaraApp.Views.Schedule"
+        xmlns:vw_fin="clr-namespace:ManaraApp.Views.Finance"
+        xmlns:vw_rep="clr-namespace:ManaraApp.Views.Reports"
+        xmlns:vw_set="clr-namespace:ManaraApp.Views.Settings"
+        xmlns:vm_dash="clr-namespace:ManaraApp.ViewModels.Dashboard"
+        xmlns:vm_stu="clr-namespace:ManaraApp.ViewModels.Students"
+        xmlns:vm_att="clr-namespace:ManaraApp.ViewModels.Attendance"
+        xmlns:vm_gr="clr-namespace:ManaraApp.ViewModels.Grades"
+        xmlns:vm_tch="clr-namespace:ManaraApp.ViewModels.Teachers"
+        xmlns:vm_sch="clr-namespace:ManaraApp.ViewModels.Schedule"
+        xmlns:vm_fin="clr-namespace:ManaraApp.ViewModels.Finance"
+        xmlns:vm_rep="clr-namespace:ManaraApp.ViewModels.Reports"
+        xmlns:vm_set="clr-namespace:ManaraApp.ViewModels.Settings"
+        Title="منارة — نظام إدارة المدارس"
+        MinWidth="1280" MinHeight="800"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PageBgBrush}"
+        FlowDirection="RightToLeft">
+
+    <Window.Resources>
+        <!-- DataTemplates to map ViewModels to Views -->
+        <DataTemplate DataType="{x:Type vm_dash:DashboardViewModel}">
+            <vw_dash:DashboardView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm_stu:StudentListViewModel}">
+            <vw_stu:StudentListView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm_att:AttendanceViewModel}">
+            <vw_att:AttendanceView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm_gr:GradesViewModel}">
+            <vw_gr:GradesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm_tch:TeachersViewModel}">
+            <vw_tch:TeachersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm_sch:ScheduleViewModel}">
+            <vw_sch:ScheduleView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm_fin:FinanceViewModel}">
+            <vw_fin:FinanceView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm_rep:ReportsViewModel}">
+            <vw_rep:ReportsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm_set:SettingsViewModel}">
+            <vw_set:SettingsView/>
+        </DataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ===== SIDEBAR ===== -->
+        <Border Grid.Column="0"
+                Background="White"
+                BorderBrush="{StaticResource BorderDefaultBrush}"
+                BorderThickness="0,0,0.5,0">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- School Identity (52px) -->
+                <Border Grid.Row="0" Height="64" Padding="14,0">
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="مدرسة الأمل الابتدائية"
+                                   Style="{StaticResource SchoolNameStyle}"/>
+                        <TextBlock Text="نظام إدارة المدارس"
+                                   Style="{StaticResource CaptionStyle}"
+                                   Margin="0,2,0,0"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Divider -->
+                <Border Grid.Row="1" Height="0.5"
+                        Background="{StaticResource BorderDefaultBrush}"
+                        Margin="14,0"/>
+
+                <!-- Navigation Items -->
+                <StackPanel Grid.Row="2" Margin="0,8,0,0">
+
+                    <Button Command="{Binding NavigateDashboardCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Button.Background>
+                            <MultiBinding Converter="{StaticResource NavActiveBgConverter}">
+                                <Binding Path="ActiveSection"/>
+                                <Binding Source="dashboard"/>
+                            </MultiBinding>
+                        </Button.Background>
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="لوحة القيادة"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe80d;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding NavigateStudentsCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="الطلاب"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe716;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding NavigateAttendanceCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="الحضور والغياب"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe787;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding NavigateGradesCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="الدرجات"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe9d9;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding NavigateTeachersCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="المعلمون"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe77b;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding NavigateScheduleCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="الجدول الدراسي"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe8d3;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding NavigateFinanceCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="المالية"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe8c7;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding NavigateReportsCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="التقارير"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe9d2;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                </StackPanel>
+
+                <!-- Bottom: Settings + Logout -->
+                <StackPanel Grid.Row="3" Margin="0,0,0,8">
+                    <Border Height="0.5" Background="{StaticResource BorderDefaultBrush}" Margin="14,0"/>
+
+                    <Button Command="{Binding NavigateSettingsCommand}"
+                            Style="{StaticResource NavItemStyle}" Margin="0,4,0,0">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="الإعدادات"
+                                       Style="{StaticResource NavLabelStyle}"/>
+                            <TextBlock Grid.Column="1" Text="&#xe713;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <Button Command="{Binding LogoutCommand}"
+                            Style="{StaticResource NavItemStyle}">
+                        <Grid Margin="0,0,14,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="تسجيل الخروج"
+                                       Foreground="{StaticResource DangerBrush}"
+                                       FontFamily="{StaticResource TajawalFont}"
+                                       FontSize="14" VerticalAlignment="Center"/>
+                            <TextBlock Grid.Column="1" Text="&#xe7e8;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="16" VerticalAlignment="Center"
+                                       Foreground="{StaticResource DangerBrush}"/>
+                        </Grid>
+                    </Button>
+
+                    <!-- User Profile -->
+                    <Border Height="0.5" Background="{StaticResource BorderDefaultBrush}" Margin="14,4"/>
+                    <Grid Margin="14,8">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                            <TextBlock Text="{Binding UserFullName}"
+                                       Style="{StaticResource SchoolNameStyle}"/>
+                            <TextBlock Text="{Binding UserRoleAr}"
+                                       Style="{StaticResource CaptionStyle}"
+                                       Margin="0,2,0,0"/>
+                        </StackPanel>
+                        <Border Grid.Column="1" Width="32" Height="32"
+                                Background="{StaticResource PrimaryLightBrush}"
+                                CornerRadius="16">
+                            <TextBlock Text="{Binding UserInitials}"
+                                       Foreground="{StaticResource PrimaryBrush}"
+                                       FontFamily="{StaticResource TajawalFont}"
+                                       FontSize="12" FontWeight="Medium"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"/>
+                        </Border>
+                    </Grid>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="56"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Bar -->
+            <Border Grid.Row="0"
+                    Background="White"
+                    BorderBrush="{StaticResource BorderDefaultBrush}"
+                    BorderThickness="0,0,0,0.5"
+                    Padding="24,0">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Left: Notification Bell -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button Style="{StaticResource IconButtonStyle}">
+                            <TextBlock Text="&#xe7e7;" FontFamily="Segoe MDL2 Assets"
+                                       FontSize="18"
+                                       Foreground="{StaticResource TextSecondaryBrush}"/>
+                        </Button>
+                    </StackPanel>
+
+                    <!-- App Name Center -->
+                    <TextBlock Grid.Column="1" Text="منارة"
+                               Style="{StaticResource SectionHeaderStyle}"
+                               Foreground="{StaticResource PrimaryBrush}"
+                               HorizontalAlignment="Center"
+                               VerticalAlignment="Center"/>
+
+                    <!-- Right: Page Title -->
+                    <TextBlock Grid.Column="2"
+                               Text="{Binding Navigation.CurrentViewModel.PageTitle}"
+                               Style="{StaticResource PageTitleStyle}"
+                               VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+
+            <!-- Content Area -->
+            <ScrollViewer Grid.Row="1"
+                          Background="{StaticResource PageBgBrush}"
+                          VerticalScrollBarVisibility="Auto">
+                <ContentControl Content="{Binding Navigation.CurrentViewModel}"
+                                Margin="24"/>
+            </ScrollViewer>
+        </Grid>
+    </Grid>
+</Window>

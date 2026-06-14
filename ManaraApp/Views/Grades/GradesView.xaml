@@ -1,0 +1,10 @@
+<UserControl x:Class="ManaraApp.Views.Grades.GradesView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource CardStyle}" HorizontalAlignment="Left" VerticalAlignment="Top" Padding="32">
+        <StackPanel>
+            <TextBlock Text="الدرجات والنتائج" Style="{StaticResource PageTitleStyle}"/>
+            <TextBlock Text="قيد التطوير — المرحلة 4" Style="{StaticResource CaptionStyle}" Margin="0,8,0,0"/>
+        </StackPanel>
+    </Border>
+</UserControl>

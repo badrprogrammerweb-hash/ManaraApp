@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>الشؤون المالية - مدرسة الأمل الابتدائية</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-tint": "#1960a6",
+                      "surface-bright": "#fcf9f5",
+                      "primary-fixed-dim": "#a4c9ff",
+                      "outline": "#727782",
+                      "secondary": "#086b53",
+                      "on-surface": "#1c1c1a",
+                      "tertiary-fixed": "#e3dfff",
+                      "on-primary-fixed": "#001c39",
+                      "surface-container-low": "#f6f3ef",
+                      "primary-fixed": "#d4e3ff",
+                      "on-tertiary-fixed": "#140067",
+                      "on-error-container": "#93000a",
+                      "primary": "#004782",
+                      "surface-container-highest": "#e5e2de",
+                      "on-primary-fixed-variant": "#004883",
+                      "surface-variant": "#e5e2de",
+                      "on-secondary-container": "#167159",
+                      "on-primary-container": "#c1d9ff",
+                      "background": "#fcf9f5",
+                      "surface-container-lowest": "#ffffff",
+                      "secondary-fixed-dim": "#84d6b9",
+                      "on-tertiary-container": "#d7d3ff",
+                      "tertiary-fixed-dim": "#c5c0ff",
+                      "surface-dim": "#dcdad6",
+                      "inverse-primary": "#a4c9ff",
+                      "secondary-container": "#a0f3d4",
+                      "surface-container": "#f0edea",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#31302e",
+                      "surface-container-high": "#ebe8e4",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f3f0ed",
+                      "tertiary": "#3f34a2",
+                      "surface": "#fcf9f5",
+                      "primary-container": "#185fa5",
+                      "on-tertiary-fixed-variant": "#3f35a3",
+                      "tertiary-container": "#574ebb",
+                      "on-secondary-fixed": "#002117",
+                      "on-surface-variant": "#424751",
+                      "on-background": "#1c1c1a",
+                      "error": "#ba1a1a",
+                      "error-container": "#ffdad6",
+                      "on-secondary-fixed-variant": "#00513e",
+                      "on-error": "#ffffff",
+                      "secondary-fixed": "#a0f3d4",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c2c6d2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "sidebar-width": "280px",
+                      "margin-page": "32px",
+                      "unit": "4px",
+                      "element-gap": "12px",
+                      "card-padding": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Tajawal"],
+                      "display-lg": ["Tajawal"],
+                      "body-md": ["Tajawal"],
+                      "label-md": ["Tajawal"],
+                      "caption": ["Tajawal"],
+                      "body-lg": ["Tajawal"],
+                      "label-lg": ["Tajawal"],
+                      "title-lg": ["Tajawal"],
+                      "headline-lg": ["Tajawal"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500"}],
+                      "display-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "700"}],
+                      "body-md": ["14px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "500"}],
+                      "caption": ["11px", {"lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "400"}],
+                      "body-lg": ["16px", {"lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400"}],
+                      "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "500"}],
+                      "title-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "500"}],
+                      "headline-lg": ["24px", {"lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "700"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #fcf9f5; }
+        /* Scrollbar styling for tables */
+        .table-container::-webkit-scrollbar { height: 8px; }
+        .table-container::-webkit-scrollbar-track { background: #f6f3ef; }
+        .table-container::-webkit-scrollbar-thumb { background: #c2c6d2; border-radius: 4px; }
+        .table-container::-webkit-scrollbar-thumb:hover { background: #727782; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex rtl">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-full w-[sidebar-width] bg-surface-container-lowest border-l border-outline-variant flex flex-col z-20">
+<!-- Header -->
+<div class="p-6 border-b border-outline-variant flex flex-col items-center justify-center space-y-4">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container overflow-hidden">
+<span class="material-symbols-outlined text-3xl" data-icon="school">school</span>
+</div>
+<div class="text-center">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">مدرسة الأمل الابتدائية</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">نظام إدارة المدارس</p>
+</div>
+</div>
+<!-- Main Navigation Tabs -->
+<div class="flex-1 overflow-y-auto py-4">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">لوحة القيادة</span>
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">الطلاب</span>
+<span class="material-symbols-outlined" data-icon="group">group</span>
+</a>
+</li>
+<li>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">الحضور والغياب</span>
+<span class="material-symbols-outlined" data-icon="fact_check">fact_check</span>
+</a>
+</li>
+<li>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">الدرجات</span>
+<span class="material-symbols-outlined" data-icon="grade">grade</span>
+</a>
+</li>
+<li>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">المعلمون</span>
+<span class="material-symbols-outlined" data-icon="school">school</span>
+</a>
+</li>
+<li>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">الجدول الدراسي</span>
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+</a>
+</li>
+<!-- Active Tab: المالية -->
+<li>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-primary border-l-4 border-primary bg-surface-container-low transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg font-bold">المالية</span>
+<span class="material-symbols-outlined" data-icon="payments" data-weight="fill">payments</span>
+</a>
+</li>
+<li>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">التقارير</span>
+<span class="material-symbols-outlined" data-icon="assessment">assessment</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Footer Navigation Tabs -->
+<div class="border-t border-outline-variant p-4 space-y-1">
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">الإعدادات</span>
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container transition-colors active:scale-[0.99] transition-transform" href="#">
+<span class="font-label-lg text-label-lg">تسجيل الخروج</span>
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 mr-[sidebar-width] min-h-screen bg-background flex flex-col">
+<!-- TopNavBar -->
+<header class="fixed top-0 right-0 mr-[sidebar-width] left-0 h-14 bg-surface-container-lowest border-b border-outline-variant flex flex-row justify-between items-center px-margin-page z-10">
+<!-- Brand / Title -->
+<div class="flex items-center gap-4">
+<span class="font-headline-lg text-headline-lg font-bold text-primary">منارة</span>
+<span class="h-6 w-px bg-outline-variant mx-2"></span>
+<h2 class="font-title-lg text-title-lg text-on-surface">الشؤون المالية</h2>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-6">
+<!-- Search Bar (on left structurally relative to actions) -->
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none" data-icon="search">search</span>
+<input class="h-10 pl-4 pr-10 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-md text-body-md w-64 placeholder:text-on-surface-variant" placeholder="بحث..." type="text"/>
+</div>
+<!-- Trailing Icons -->
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors cursor-pointer active:opacity-80 relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-error rounded-full border border-surface-container-lowest"></span>
+</button>
+<button class="p-2 rounded-full text-on-surface-variant hover:bg-surface-container hover:text-primary transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<!-- Trailing Primary Action -->
+<button class="h-10 px-4 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors cursor-pointer active:opacity-80">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    إضافة جديد
+                </button>
+<!-- Profile Image -->
+<div class="w-10 h-10 rounded-full bg-surface-variant overflow-hidden border border-outline-variant">
+<img alt="صورة المستخدم" class="w-full h-full object-cover" data-alt="A professional headshot of a middle-aged school administrator wearing a formal suit. The background is a clean, softly lit office environment. The lighting is bright and modern, reflecting a trustworthy and authoritative corporate persona suitable for an educational management platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAN-qMld6dOOFfPQ82CeAlYuIILWKYq-cIjyRMTFXlP6JezNMRcQNWb7hzprJdyxzr_pveVMU1dgrXmiUAnjz4Td3pOTRgQef83v2ZUOaCGqdeIOvN_rZmuJNEH6MIrPOo8wmt8rpN9OQYv95Z15Dq1sAqAt4JhN3g37-cfwhuYB9lZtehSr7YCBPPw5G2e9B46xJuca4kjsLjo5WSpv9EtQTyPiNO1odkRaKCZ61wu_DQcHiBu7-FT8A0ZrUTbFPaQgr9KH20jmUVE"/>
+</div>
+</div>
+</header>
+<!-- Canvas Content -->
+<div class="mt-14 p-margin-page flex flex-col gap-gutter max-w-7xl mx-auto w-full">
+<!-- Page Header Actions -->
+<div class="flex justify-between items-end mb-4">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-surface mb-1">الرسوم المدرسية</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">نظرة عامة على الإيرادات وحالة الدفع للعام الدراسي الحالي.</p>
+</div>
+<button class="h-10 px-6 bg-primary text-on-primary rounded-lg font-label-lg text-label-lg flex items-center gap-2 hover:bg-on-primary-fixed-variant transition-colors cursor-pointer shadow-sm">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                    تسجيل دفعة جديدة
+                </button>
+</div>
+<!-- Summary Cards Row -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Total Due -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-card-padding flex items-start justify-between relative overflow-hidden">
+<div class="z-10">
+<p class="font-label-lg text-label-lg text-on-surface-variant mb-2">إجمالي المستحقات</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-1">1,250,000 ر.س</h3>
+<p class="font-caption text-caption text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="trending_up">trending_up</span>
+                            +5% عن العام الماضي
+                        </p>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-primary z-10">
+<span class="material-symbols-outlined text-[24px]" data-icon="account_balance">account_balance</span>
+</div>
+</div>
+<!-- Collected -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-card-padding flex items-start justify-between relative overflow-hidden">
+<div class="z-10">
+<p class="font-label-lg text-label-lg text-on-surface-variant mb-2">إجمالي المحصل</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-1">980,000 ر.س</h3>
+<p class="font-caption text-caption text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="check_circle">check_circle</span>
+                            78.4% نسبة التحصيل
+                        </p>
+</div>
+<div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center text-secondary z-10">
+<span class="material-symbols-outlined text-[24px]" data-icon="payments">payments</span>
+</div>
+</div>
+<!-- Overdue -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-card-padding flex items-start justify-between relative overflow-hidden">
+<div class="absolute inset-0 bg-error/5 w-1 h-full left-0"></div>
+<div class="z-10">
+<p class="font-label-lg text-label-lg text-on-surface-variant mb-2">متأخرات غير مدفوعة</p>
+<h3 class="font-headline-lg text-headline-lg font-bold text-error mb-1">270,000 ر.س</h3>
+<p class="font-caption text-caption text-error flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" data-icon="warning">warning</span>
+                            يحتاج لمتابعة (45 طالب)
+                        </p>
+</div>
+<div class="w-12 h-12 rounded-full bg-error/10 flex items-center justify-center text-error z-10">
+<span class="material-symbols-outlined text-[24px]" data-icon="credit_score">credit_score</span>
+</div>
+</div>
+</div>
+<!-- Main Data Table Area -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant flex flex-col mt-4">
+<!-- Table Header / Filters -->
+<div class="p-4 border-b border-outline-variant flex flex-col sm:flex-row justify-between items-center gap-4 bg-surface-bright rounded-t-xl">
+<h3 class="font-title-lg text-title-lg text-on-surface">سجل رسوم الطلاب</h3>
+<div class="flex items-center gap-2">
+<!-- Search -->
+<div class="relative">
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none" data-icon="search">search</span>
+<input class="h-10 pl-4 pr-9 rounded-lg border border-outline-variant bg-surface-container-lowest text-on-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none font-body-md text-body-md w-60" placeholder="ابحث باسم الطالب..." type="text"/>
+</div>
+<!-- Filter Dropdown Dummy -->
+<button class="h-10 px-4 bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg font-label-lg text-label-lg flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="filter_list">filter_list</span>
+                            تصفية
+                        </button>
+<!-- Export Button Dummy -->
+<button class="h-10 w-10 bg-surface-container-lowest border border-outline-variant text-on-surface rounded-lg flex items-center justify-center hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[18px]" data-icon="download">download</span>
+</button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto table-container">
+<table class="w-full text-right border-collapse min-w-[800px]">
+<thead>
+<tr class="bg-surface-container-low border-b border-outline-variant">
+<th class="font-label-lg text-label-lg text-on-surface-variant font-medium py-3 px-4 w-1/4">الطالب</th>
+<th class="font-label-lg text-label-lg text-on-surface-variant font-medium py-3 px-4">الصف</th>
+<th class="font-label-lg text-label-lg text-on-surface-variant font-medium py-3 px-4">المستحق</th>
+<th class="font-label-lg text-label-lg text-on-surface-variant font-medium py-3 px-4">المدفوع</th>
+<th class="font-label-lg text-label-lg text-on-surface-variant font-medium py-3 px-4">المتبقي</th>
+<th class="font-label-lg text-label-lg text-on-surface-variant font-medium py-3 px-4 text-center">الحالة</th>
+<th class="font-label-lg text-label-lg text-on-surface-variant font-medium py-3 px-4 text-center">إجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant">
+<!-- Row 1: Fully Paid -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">أ.م</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">أحمد محمد عبد الله</p>
+<p class="font-caption text-caption text-on-surface-variant">رقم: 2023001</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">الصف الرابع (أ)</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">5,000 ر.س</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">5,000 ر.س</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant">0 ر.س</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">
+                                        مدفوع بالكامل
+                                    </span>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors" title="التفاصيل">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Partially Paid -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">س.ع</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">سارة علي محمود</p>
+<p class="font-caption text-caption text-on-surface-variant">رقم: 2023045</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">الصف الخامس (ب)</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">5,000 ر.س</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">2,500 ر.س</td>
+<td class="py-3 px-4 font-body-md text-body-md text-error">2,500 ر.س</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800">
+                                        جزئياً
+                                    </span>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors" title="إضافة دفعة">
+<span class="material-symbols-outlined text-[20px]" data-icon="add_circle">add_circle</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors" title="التفاصيل">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Unpaid -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">ي.س</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">يوسف سامي حسن</p>
+<p class="font-caption text-caption text-on-surface-variant">رقم: 2023112</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">الصف الثالث (أ)</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">4,500 ر.س</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant">0 ر.س</td>
+<td class="py-3 px-4 font-body-md text-body-md text-error font-bold">4,500 ر.س</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-error/10 text-error">
+                                        لم يدفع
+                                    </span>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors" title="إرسال تذكير">
+<span class="material-symbols-outlined text-[20px]" data-icon="notifications_active">notifications_active</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors" title="التفاصيل">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Fully Paid -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="py-3 px-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">ن.ك</div>
+<div>
+<p class="font-body-md text-body-md text-on-surface font-medium">نورة كمال إبراهيم</p>
+<p class="font-caption text-caption text-on-surface-variant">رقم: 2023088</p>
+</div>
+</div>
+</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">الصف السادس (ج)</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">5,500 ر.س</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface">5,500 ر.س</td>
+<td class="py-3 px-4 font-body-md text-body-md text-on-surface-variant">0 ر.س</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-secondary/10 text-secondary">
+                                        مدفوع بالكامل
+                                    </span>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-on-surface-variant hover:text-primary p-1 rounded transition-colors" title="التفاصيل">
+<span class="material-symbols-outlined text-[20px]" data-icon="visibility">visibility</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer Dummy -->
+<div class="p-4 border-t border-outline-variant flex justify-between items-center bg-surface-bright rounded-b-xl">
+<p class="font-caption text-caption text-on-surface-variant">عرض 1 إلى 4 من 250 طالب</p>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded text-on-surface-variant hover:bg-surface-container disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_right">chevron_right</span>
+</button>
+<button class="w-8 h-8 rounded bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center">1</button>
+<button class="w-8 h-8 rounded text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center justify-center">2</button>
+<button class="w-8 h-8 rounded text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center justify-center">3</button>
+<button class="p-1 rounded text-on-surface hover:bg-surface-container">
+<span class="material-symbols-outlined text-[20px]" data-icon="chevron_left">chevron_left</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

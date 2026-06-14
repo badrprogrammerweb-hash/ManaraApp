@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html class="light" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>إعدادات المدرسة - منارة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-lowest": "#ffffff",
+                        "surface-tint": "#1960a6",
+                        "tertiary-fixed": "#e3dfff",
+                        "surface": "#fcf9f5",
+                        "error": "#ba1a1a",
+                        "primary-container": "#185fa5",
+                        "outline": "#727782",
+                        "on-primary-fixed-variant": "#004883",
+                        "on-tertiary-fixed": "#140067",
+                        "on-primary-container": "#c1d9ff",
+                        "secondary-fixed": "#a0f3d4",
+                        "surface-bright": "#fcf9f5",
+                        "on-error-container": "#93000a",
+                        "tertiary-container": "#574ebb",
+                        "on-surface-variant": "#424751",
+                        "on-surface": "#1c1c1a",
+                        "on-primary-fixed": "#001c39",
+                        "primary-fixed": "#d4e3ff",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#c2c6d2",
+                        "surface-container-high": "#ebe8e4",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#84d6b9",
+                        "on-secondary-container": "#167159",
+                        "on-tertiary-fixed-variant": "#3f35a3",
+                        "surface-dim": "#dcdad6",
+                        "primary": "#004782",
+                        "surface-variant": "#e5e2de",
+                        "secondary": "#086b53",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#f3f0ed",
+                        "on-secondary-fixed": "#002117",
+                        "surface-container-low": "#f6f3ef",
+                        "error-container": "#ffdad6",
+                        "background": "#fcf9f5",
+                        "tertiary": "#3f34a2",
+                        "surface-container": "#f0edea",
+                        "secondary-container": "#a0f3d4",
+                        "inverse-primary": "#a4c9ff",
+                        "surface-container-highest": "#e5e2de",
+                        "on-error": "#ffffff",
+                        "on-tertiary-container": "#d7d3ff",
+                        "on-background": "#1c1c1a",
+                        "inverse-surface": "#31302e",
+                        "primary-fixed-dim": "#a4c9ff",
+                        "tertiary-fixed-dim": "#c5c0ff",
+                        "on-secondary-fixed-variant": "#00513e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "margin-page": "32px",
+                        "sidebar-width": "280px",
+                        "card-padding": "24px",
+                        "element-gap": "12px",
+                        "gutter": "16px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "label-lg": ["Tajawal"],
+                        "headline-lg": ["Tajawal"],
+                        "body-lg": ["Tajawal"],
+                        "label-md": ["Tajawal"],
+                        "title-lg": ["Tajawal"],
+                        "display-lg": ["Tajawal"],
+                        "body-md": ["Tajawal"],
+                        "headline-md": ["Tajawal"],
+                        "caption": ["Tajawal"]
+                    },
+                    "fontSize": {
+                        "label-lg": ["14px", { "lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "500" }],
+                        "headline-lg": ["24px", { "lineHeight": "1.3", "letterSpacing": "0", "fontWeight": "700" }],
+                        "body-lg": ["16px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "500" }],
+                        "title-lg": ["18px", { "lineHeight": "1.5", "letterSpacing": "0", "fontWeight": "500" }],
+                        "display-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "700" }],
+                        "body-md": ["14px", { "lineHeight": "1.6", "letterSpacing": "0", "fontWeight": "400" }],
+                        "headline-md": ["20px", { "lineHeight": "1.4", "letterSpacing": "0", "fontWeight": "500" }],
+                        "caption": ["11px", { "lineHeight": "1.2", "letterSpacing": "0", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #fcf9f5; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .material-symbols-outlined.fill { font-variation-settings: 'FILL' 1; }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen flex overflow-hidden">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest dark:bg-surface-container-low fixed left-0 top-0 h-full w-[280px] border-r border-outline-variant dark:border-outline flex flex-col h-full rtl z-20">
+<div class="p-6 flex flex-col items-center border-b border-surface-variant">
+<img alt="شعار مدرسة الأمل الابتدائية" class="w-16 h-16 rounded-full mb-3 object-cover border-2 border-surface-container-high" data-alt="A modern, high-quality, flat vector style educational logo representing a lighthouse guiding a book. The logo is clean, scalable, and professional, using a primary blue and warm gold color palette against a pure white background. It conveys trust, learning, and illumination, suitable for a prestigious educational institution's brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqF9ZO9Q-xQo7wPoHBYE_xlp-OjP2joMrJLPEeMKsT4MzaDI01KtOys3M7cahvZjKD35bJZvmrX715oH-O3-77P-VdbkD4uMVtd7Zv8OaEDDTKNNgkNrsIl36A64YVfFCBW5b4dC1ZNUwGvI47rm3W1_I8lNpvQG-R44T8kL32OXzaVEikZk44FlpWedK951xzJd3MhLOn6KJAVcSL5ZLwHYr4I3zX7Ao3PsLxrwQXNOHrHJVug42vemKPiiVFILmCfiXikI1xYnsz"/>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface text-center">مدرسة الأمل الابتدائية</h1>
+<p class="font-label-md text-label-md text-outline mt-1 text-center">نظام إدارة المدارس</p>
+</div>
+<nav class="flex-1 overflow-y-auto py-4 flex flex-col gap-1 px-2">
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-lg text-label-lg">لوحة القيادة</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-label-lg text-label-lg">الطلاب</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">fact_check</span>
+<span class="font-label-lg text-label-lg">الحضور والغياب</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">grade</span>
+<span class="font-label-lg text-label-lg">الدرجات</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-lg text-label-lg">المعلمون</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="font-label-lg text-label-lg">الجدول الدراسي</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-label-lg text-label-lg">المالية</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined">assessment</span>
+<span class="font-label-lg text-label-lg">التقارير</span>
+</a>
+</nav>
+<div class="p-4 border-t border-surface-variant flex flex-col gap-1">
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-primary border-r-4 border-primary bg-surface-container-low active:scale-[0.99] transition-transform rounded-lg font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined fill">settings</span>
+<span>الإعدادات</span>
+</a>
+<a class="flex items-center flex-row-reverse justify-start gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container dark:hover:bg-surface-container-high transition-colors rounded-lg font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>تسجيل الخروج</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<div class="flex-1 mr-[280px] flex flex-col h-full bg-background relative z-10">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-surface-container-low fixed top-0 right-[280px] left-0 h-14 border-b border-outline-variant dark:border-outline flex flex-row-reverse justify-between items-center px-margin-page h-full z-20">
+<div class="flex items-center gap-4 flex-row-reverse">
+<h2 class="font-headline-lg text-headline-lg font-bold text-primary">منارة</h2>
+</div>
+<div class="flex items-center gap-6 flex-row-reverse">
+<!-- Navigation Links would go here if any -->
+<div class="flex items-center gap-3 flex-row-reverse">
+<button class="text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80 p-2 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary dark:hover:text-primary-fixed transition-colors cursor-pointer active:opacity-80 p-2 rounded-full">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-4 h-10 rounded-lg hover:bg-surface-tint transition-colors flex items-center gap-2 cursor-pointer active:opacity-80 ml-4">
+<span>إضافة جديد</span>
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+<img alt="صورة المستخدم" class="w-10 h-10 rounded-full object-cover border border-outline-variant cursor-pointer" data-alt="A professional headshot of a school administrator, a middle-aged Arab man with a short beard, wearing a neat navy blue suit and white shirt. The background is a soft, blurred bright office environment with natural lighting. The image conveys authority, approachability, and competence in a corporate or educational setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmEoH_sdYnYJhXwO3_p3wyYQk5oEJyffIOkGMmMkvL9S-v1ffFBRg0r6aqE1YI8Qar3lNWZ8H3okv2EmwgeuXaR7O3qfaAQ_gzpBPCgsdELK8Dy6g-xNvQHmIkwyyKvyMUIv33qFiHjgb899MPuL3iFNVqyjN72bqBUlPjudy2wJ2U05Iu7ShOHu3U5YHs6fYSd_qQed0d8mGr9UimcV2Yy2lvW5kIdCbg2TBmDUDMs21db8xmSLSoF3NY40R2pUnxbDZjjKhv1XVr"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-1 overflow-y-auto pt-14 p-margin-page pb-24">
+<div class="max-w-5xl mx-auto">
+<div class="mb-8 flex justify-between items-end flex-row-reverse">
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">إعدادات المدرسة</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">إدارة البيانات الأساسية، الفصول الدراسية، وأوقات الدوام الرسمي.</p>
+</div>
+<button class="bg-primary text-on-primary font-label-lg text-label-lg px-6 h-10 rounded-lg hover:bg-surface-tint transition-colors flex items-center gap-2 active:scale-[0.98]">
+<span class="material-symbols-outlined">save</span>
+<span>حفظ التغييرات</span>
+</button>
+</div>
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Basic Info Card -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-lowest rounded-xl border border-surface-variant">
+<div class="p-6 border-b border-surface-variant flex items-center gap-3 flex-row-reverse">
+<span class="material-symbols-outlined text-primary text-[24px]">domain</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">البيانات الأساسية</h3>
+</div>
+<div class="p-6 grid grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2 text-right">اسم المدرسة</label>
+<input class="w-full bg-surface text-on-surface border border-outline-variant rounded-lg px-4 h-10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-right font-body-md text-body-md" type="text" value="مدرسة الأمل الابتدائية"/>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2 text-right">العام الدراسي الحالي</label>
+<select class="w-full bg-surface text-on-surface border border-outline-variant rounded-lg px-4 h-10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-right font-body-md text-body-md appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%24%2024%22%20fill%3D%22none%22%20stroke%3D%22%23727782%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:left_10px_center] bg-[length:20px]">
+<option selected="" value="2023-2024">2023 - 2024</option>
+<option value="2024-2025">2024 - 2025</option>
+</select>
+</div>
+<div class="col-span-2 md:col-span-1">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2 text-right">الفصل الدراسي الحالي</label>
+<select class="w-full bg-surface text-on-surface border border-outline-variant rounded-lg px-4 h-10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-right font-body-md text-body-md appearance-none bg-[url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%24%2024%22%20fill%3D%22none%22%20stroke%3D%22%23727782%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpolyline%20points%3D%226%209%2012%2015%2018%209%22%3E%3C%2Fpolyline%3E%3C%2Fsvg%3E')] bg-no-repeat bg-[position:left_10px_center] bg-[length:20px]">
+<option value="1">الفصل الأول</option>
+<option selected="" value="2">الفصل الثاني</option>
+<option value="3">الفصل الصيفي</option>
+</select>
+</div>
+<div class="col-span-2">
+<label class="block font-label-md text-label-md text-on-surface-variant mb-2 text-right">رقم الهاتف الرسمي</label>
+<input class="w-full bg-surface text-on-surface border border-outline-variant rounded-lg px-4 h-10 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-shadow text-right font-body-md text-body-md dir-ltr text-left" dir="ltr" type="tel" value="+966 11 234 5678"/>
+</div>
+</div>
+</div>
+<!-- Logo Settings Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-lowest rounded-xl border border-surface-variant">
+<div class="p-6 border-b border-surface-variant flex items-center gap-3 flex-row-reverse">
+<span class="material-symbols-outlined text-primary text-[24px]">imagesmode</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">شعار المدرسة</h3>
+</div>
+<div class="p-6 flex flex-col items-center justify-center h-[calc(100%-73px)]">
+<div class="w-32 h-32 rounded-full border-2 border-dashed border-outline-variant bg-surface-container flex items-center justify-center mb-6 relative group cursor-pointer overflow-hidden">
+<img alt="الشعار الحالي" class="absolute inset-0 w-full h-full object-cover" data-alt="A modern, high-quality, flat vector style educational logo representing a lighthouse guiding a book. The logo is clean, scalable, and professional, using a primary blue and warm gold color palette against a pure white background. It conveys trust, learning, and illumination, suitable for a prestigious educational institution's brand identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDssnvvSowciIPTh003Q0sjHifFiY7jTG7EjDHCayof0eVSPOc_V1zFlacpREdaZhSd-7banITTixaB7HJgbPlOA1JHPUV9ATBC8wtzCaJM8OsOyMLMc5kxASixvE0kGKr0oclncRIs1oxn9IefhB8tVq2BUWP1Zbjt0hrOVfqHLjaTjRG0wQn9G9dri3CBkHyTHN2m7gWTOUpST7kDFtTajz3UUoCA1eluG4o0qfv9tr18t6pRXXziM6t9bDtTdO-aVHUNyomZcBpV"/>
+<div class="absolute inset-0 bg-inverse-surface/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-primary text-[32px]">upload</span>
+</div>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-center mb-4">الصيغ المدعومة: JPG, PNG, SVG<br/>الحجم الأقصى: 2MB</p>
+<button class="w-full border border-outline text-on-surface font-label-lg text-label-lg px-4 h-10 rounded-lg hover:bg-surface-container transition-colors">تغيير الشعار</button>
+</div>
+</div>
+<!-- Timetable Settings Card -->
+<div class="col-span-12 bg-surface-container-lowest rounded-xl border border-surface-variant mt-2">
+<div class="p-6 border-b border-surface-variant flex items-center justify-between flex-row-reverse">
+<div class="flex items-center gap-3 flex-row-reverse">
+<span class="material-symbols-outlined text-primary text-[24px]">schedule</span>
+<h3 class="font-title-lg text-title-lg text-on-surface">أوقات الدوام والحصص</h3>
+</div>
+<button class="text-primary font-label-lg text-label-lg flex items-center gap-1 hover:text-surface-tint transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>إضافة حصة</span>
+</button>
+</div>
+<div class="p-6">
+<div class="flex items-center justify-between mb-6 p-4 bg-surface-container-low rounded-lg border border-surface-variant flex-row-reverse">
+<div class="flex items-center gap-4 flex-row-reverse">
+<label class="font-label-md text-label-md text-on-surface-variant">وقت الطابور الصباحي:</label>
+<div class="flex items-center gap-2 flex-row-reverse">
+<input class="bg-surface text-on-surface border border-outline-variant rounded-md px-3 py-1 text-sm focus:border-primary outline-none w-28 dir-ltr text-center" type="time" value="07:00"/>
+<span class="text-on-surface-variant">-</span>
+<input class="bg-surface text-on-surface border border-outline-variant rounded-md px-3 py-1 text-sm focus:border-primary outline-none w-28 dir-ltr text-center" type="time" value="07:15"/>
+</div>
+</div>
+<div class="flex items-center gap-2 flex-row-reverse">
+<span class="font-label-md text-label-md text-on-surface-variant">مدة الحصة الافتراضية:</span>
+<input class="bg-surface text-on-surface border border-outline-variant rounded-md px-3 py-1 text-sm focus:border-primary outline-none w-16 text-center" type="number" value="45"/>
+<span class="font-label-md text-label-md text-on-surface-variant">دقيقة</span>
+</div>
+</div>
+<!-- Sessions Table -->
+<div class="overflow-x-auto border border-surface-variant rounded-lg">
+<table class="w-full text-right border-collapse">
+<thead class="bg-surface-container-low border-b border-surface-variant">
+<tr>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant">الترتيب</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant">اسم الحصة / الفسحة</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant">وقت البداية</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant">وقت النهاية</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant">النوع</th>
+<th class="p-4 font-label-lg text-label-lg text-on-surface-variant text-left">إجراءات</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4">1</td>
+<td class="p-4 font-medium">الحصة الأولى</td>
+<td class="p-4 dir-ltr text-right">07:15</td>
+<td class="p-4 dir-ltr text-right">08:00</td>
+<td class="p-4"><span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-md">حصة دراسية</span></td>
+<td class="p-4 text-left">
+<button class="text-outline hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4">2</td>
+<td class="p-4 font-medium">الحصة الثانية</td>
+<td class="p-4 dir-ltr text-right">08:00</td>
+<td class="p-4 dir-ltr text-right">08:45</td>
+<td class="p-4"><span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-md">حصة دراسية</span></td>
+<td class="p-4 text-left">
+<button class="text-outline hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors bg-surface-container-lowest">
+<td class="p-4">3</td>
+<td class="p-4 font-medium">الفسحة الأولى</td>
+<td class="p-4 dir-ltr text-right">08:45</td>
+<td class="p-4 dir-ltr text-right">09:15</td>
+<td class="p-4"><span class="px-3 py-1 bg-secondary/10 text-secondary rounded-full font-label-md">استراحة</span></td>
+<td class="p-4 text-left">
+<button class="text-outline hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="p-4">4</td>
+<td class="p-4 font-medium">الحصة الثالثة</td>
+<td class="p-4 dir-ltr text-right">09:15</td>
+<td class="p-4 dir-ltr text-right">10:00</td>
+<td class="p-4"><span class="px-3 py-1 bg-primary/10 text-primary rounded-full font-label-md">حصة دراسية</span></td>
+<td class="p-4 text-left">
+<button class="text-outline hover:text-primary transition-colors p-1"><span class="material-symbols-outlined text-[20px]">edit</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
